@@ -1,0 +1,96 @@
+/* Reset básico para que todo cuadre */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    padding: 20px;
+    background-color: #f4f4f4;
+}
+
+.seccion-ejercicio {
+    margin-bottom: 50px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* --- ESTILOS EJEMPLO 1: FIXTURE SA --- */
+.contenedor-fixture {
+    display: grid;
+    gap: 5px;
+    grid-template-areas: 
+        "header"
+        "b"
+        "c d"
+        "e";
+}
+
+.contenedor-fixture > div, .f-header {
+    background: white;
+    border: 1px solid #333;
+    padding: 30px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.f-header { grid-area: header; background: #ddd; }
+.area-a { display: none; } /* Oculto en celular */
+.area-b { grid-area: b; }
+.area-c { grid-area: c; }
+.area-d { grid-area: d; }
+.area-e { grid-area: e; }
+
+/* Escritorio para Fixture SA */
+@media (min-width: 768px) {
+    .contenedor-fixture {
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas: 
+            "header header header"
+            "a b b"
+            "c d e";
+    }
+    .area-a { display: block; grid-area: a; }
+}
+
+
+/* --- ESTILOS EJEMPLO 2: SEMÁNTICO --- */
+.contenedor-semantico {
+    display: grid;
+    gap: 5px;
+    grid-template-areas: 
+        "s-header"
+        "s-article"
+        "s-nav"
+        "s-aside"
+        "s-footer";
+}
+
+.contenedor-semantico > * {
+    padding: 20px;
+    color: white;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.s-header { grid-area: s-header; background: #005596; }
+.s-nav { grid-area: s-nav; background: #00a2e8; }
+.s-article { grid-area: s-article; background: #a5a5a5; min-height: 150px; }
+.s-aside { grid-area: s-aside; background: #00a2e8; }
+.s-footer { grid-area: s-footer; background: #005596; }
+
+/* Escritorio para Semántico */
+@media (min-width: 768px) {
+    .contenedor-semantico {
+        grid-template-columns: 150px 1fr 150px;
+        grid-template-areas: 
+            "s-header s-header s-header"
+            "s-nav s-article s-aside"
+            "s-footer s-footer s-footer";
+    }
+}
